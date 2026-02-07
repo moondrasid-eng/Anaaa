@@ -1,0 +1,438 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shan ❤️ Ananya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* INTRO SCREEN */
+.intro{
+  position:fixed;
+  inset:0;
+  background:black;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:2rem;
+  z-index:200;
+  animation:fadeOut 3s forwards 3s;
+}
+@keyframes fadeOut{to{opacity:0;visibility:hidden;}}
+
+/* CARD */
+.card{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,.3);
+  position:relative;
+}
+
+h1{color:#ff4d6d;margin-bottom:10px;}
+p{color:#555;margin-bottom:10px;}
+
+.slider img{
+  width:100%;
+  height:220px;
+  border-radius:15px;
+  object-fit:cover;
+  opacity:1;
+  transition:opacity 1s;
+}
+
+.countdown{color:#ff4d6d;font-weight:bold;margin:10px 0;}
+
+.buttons{
+  margin-top:15px;
+  position:relative;
+  height:80px;
+}
+
+button{
+  padding:14px 28px;
+  font-size:1.1rem;
+  border-radius:50px;
+  border:none;
+  cursor:pointer;
+  transition:.3s;
+}
+
+#yes{background:#ff4d6d;color:white;}
+#yes:hover{transform:scale(1.1);}
+
+#no{
+  background:#ddd;
+  position:absolute;
+}
+
+/* CELEBRATION */
+.celebration{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#ff4d6d,#ff758c);
+  z-index:300;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+.celebration h1{font-size:3rem;}
+.ring{font-size:4rem;animation:bounce 1s infinite;}
+@keyframes bounce{50%{transform:translateY(-15px);}}
+
+/* HEARTS */
+.hearts span{
+  position:absolute;
+  bottom:-20px;
+  font-size:30px;
+  animation:float 6s infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">Loading Love Story... 💖</div>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Ananya 💕</h1>
+  <p id="typewriter"></p>
+
+  <div class="countdown" id="timer"></div>
+
+  <div class="slider">
+    <img id="slide" src="photo1.jpg">
+  </div>
+
+  <p>Will you be my Valentine? 🌹</p>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">No 🙄</button>
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <div class="ring">💍</div>
+  <h1>SHE SAID YES!!! 🎆</h1>
+  <p>Forever starts now 💘<br>Love, Shan</p>
+  <div class="hearts" id="hearts"></div>
+</div>
+
+<script>
+
+/* TYPEWRITER EFFECT */
+const text="From random conversations to lifetime dreams... You are my safest place, my best friend, my forever. 💕";
+let i=0;
+function typing(){
+  if(i<text.length){
+    document.getElementById("typewriter").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typing,40);
+  }
+}
+typing();
+
+/* SLIDESHOW */
+let photos=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let index=0;
+setInterval(()=>{
+  const slide=document.getElementById("slide");
+  slide.style.opacity=0;
+  setTimeout(()=>{
+    index=(index+1)%photos.length;
+    slide.src=photos[index];
+    slide.style.opacity=1;
+  },500);
+},3000);
+
+/* COUNTDOWN */
+const valentines=new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  const diff=valentines-now;
+  const days=Math.floor(diff/(1000*60*60*24));
+  document.getElementById("timer").innerHTML=
+  days+" days until Valentine's 💘";
+},1000);
+
+/* NO BUTTON EXTREME ESCAPE MODE */
+const no=document.getElementById("no");
+let noSize=1;
+no.addEventListener("mouseover",()=>{
+  no.style.left=Math.random()*250+"px";
+  no.style.top=Math.random()*40+"px";
+  noSize-=0.05;
+  no.style.transform="scale("+noSize+")";
+  no.innerHTML="Are you sure? 🥺";
+});
+
+/* YES BUTTON */
+document.getElementById("yes").onclick=()=>{
+  document.getElementById("celebration").style.display="flex";
+  createHearts();
+  fireworks();
+};
+
+/* HEARTS */
+function createHearts(){
+  for(let i=0;i<50;i++){
+    const heart=document.createElement("span");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=Math.random()*3+3+"s";
+    document.getElementById("hearts").appendChild(heart);
+  }
+}
+
+/* FIREWORKS CONFETTI */
+function fireworks(){
+  for(let i=0;i<80;i++){
+    const confetti=document.createElement("div");
+    confetti.style.position="absolute";
+    confetti.style.width="8px";
+    confetti.style.height="8px";
+    confetti.style.background="hsl("+Math.random()*360+",100%,50%)";
+    confetti.style.top="50%";
+    confetti.style.left="50%";
+    confetti.style.borderRadius="50%";
+    confetti.style.transition="1s";
+    document.body.appendChild(confetti);
+
+    setTimeout(()=>{
+      confetti.style.transform=
+      "translate("+(Math.random()*600-300)+"px,"+
+      (Math.random()*600-300)+"px)";
+      confetti.style.opacity=0;
+    },10);
+  }
+}
+</script>
+
+</body>
+</html>
+<script><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine? 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 20px rgba(255,77,109,0.4);
+    }
+
+    #noBtn {
+      background: #ddd;
+      color: #444;
+      position: absolute;
+    }
+
+    .celebration {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #ffafbd, #ffc3a0);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .celebration h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .celebration p {
+      font-size: 1.3rem;
+    }
+
+    .hearts {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s infinite ease-in;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Ananya 💕</h1>
+    <p>
+      From late-night talks to big dreams,<br>
+      life just makes sense with you.<br><br>
+      Will you be my Valentine? 🌹
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES 💖</button>
+      <button id="noBtn">No 🙄</button>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebration">
+    <h1>SHE SAID YES!!! 🎉💘</h1>
+    <p>
+      Best decision ever 🥰<br>
+      Happy Valentine’s, Ananya 🌹<br>
+      Love, Shan 💌
+    </p>
+
+    <div class="hearts" id="hearts"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const celebration = document.getElementById("celebration");
+    const heartsContainer = document.getElementById("hearts");
+
+    // Make NO button run away
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // YES celebration
+    yesBtn.addEventListener("click", () => {
+      celebration.style.display = "flex";
+      generateHearts();
+    });
+
+    function generateHearts() {
+      for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        heartsContainer.appendChild(heart);
+      }
+    }
+  </script>
+
+</body>
+</html>
+</script>
